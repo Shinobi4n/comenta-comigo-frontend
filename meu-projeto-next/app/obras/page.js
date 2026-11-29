@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
+import { useUserStore } from '@/store/userStore';
 
 const FORM_INICIAL = {
   titulo: '',
@@ -16,13 +17,16 @@ const FORM_INICIAL = {
 export default function ObrasPage() {
   const queryClient = useQueryClient();
 
+  const token = useUserStore((state) => state.token);
+  const autenticado = Boolean(token);
+
   const [mensagem, setMensagem] = useState('');
   const [erro, setErro] = useState('');
 
   const [form, setForm] = useState(FORM_INICIAL);
   const [editandoId, setEditandoId] = useState(null);
 
-  // Busca as obras utilizando TanStack Query
+
   const {
     data: obrasData = [],
     isLoading: loading,
@@ -38,7 +42,7 @@ export default function ObrasPage() {
 
   const obras = obrasData;
 
-  // Cadastro e edição de obras
+
   const salvarObraMutation = useMutation({
     mutationFn: async ({ payload, id }) => {
       if (id) {
@@ -75,7 +79,6 @@ export default function ObrasPage() {
     },
   });
 
-  // Exclusão de obras
   const excluirObraMutation = useMutation({
     mutationFn: async (id) => {
       return await api.delete(`/obras/${id}`);
@@ -157,14 +160,14 @@ export default function ObrasPage() {
     await salvarObraMutation.mutateAsync({
       payload,
       id: editandoId,
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   async function handleExcluir(id) {
     setErro('');
     setMensagem('');
 
-    await excluirObraMutation.mutateAsync(id).catch(() => {});
+    await excluirObraMutation.mutateAsync(id).catch(() => { });
   }
 
   return (
@@ -181,143 +184,146 @@ export default function ObrasPage() {
         </div>
       </div>
 
-      {/* Formulário de cadastro / edição */}
-      <section className="mb-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-lg font-bold text-slate-900">
-          {editandoId
-            ? `Editando obra #${editandoId}`
-            : 'Cadastrar nova obra'}
-        </h2>
+      {/* formulario */}
+      {autenticado && (
+        <section className="mb-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-lg font-bold text-slate-900">
+            {editandoId
+              ? `Editando obra #${editandoId}`
+              : 'Cadastrar nova obra'}
+          </h2>
 
-        {mensagem && (
-          <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
-            {mensagem}
-          </p>
-        )}
+          {mensagem && (
+            <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+              {mensagem}
+            </p>
+          )}
 
-        {erro && (
-          <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
-            {erro}
-          </p>
-        )}
+          {erro && (
+            <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
+              {erro}
+            </p>
+          )}
 
-        {isError && !erro && (
-          <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
-            {error?.response
-              ? `Falha ao carregar catálogo (HTTP ${error.response.status}).`
-              : 'Não foi possível conectar ao backend em http://localhost:8080. Verifique se o Spring Boot está rodando e o CORS está liberado.'}
-          </p>
-        )}
+          {isError && !erro && (
+            <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
+              {error?.response
+                ? `Falha ao carregar catálogo (HTTP ${error.response.status}).`
+                : 'Não foi possível conectar ao backend em http://localhost:8080. Verifique se o Spring Boot está rodando e o CORS está liberado.'}
+            </p>
+          )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Título *
-              </label>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="sm:col-span-2">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Título *
+                </label>
 
-              <input
-                type="text"
-                name="titulo"
-                required
-                value={form.titulo}
-                onChange={handleChange}
-                placeholder="Ex.: O Senhor dos Anéis"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
-              />
+                <input
+                  type="text"
+                  name="titulo"
+                  required
+                  value={form.titulo}
+                  onChange={handleChange}
+                  placeholder="Ex.: O Senhor dos Anéis"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Tipo
+                </label>
+
+                <select
+                  name="tipo"
+                  value={form.tipo}
+                  onChange={handleChange}
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:bg-white focus:outline-none"
+                >
+                  <option value="FILME">FILME</option>
+                  <option value="SERIE">SÉRIE</option>
+                  <option value="LIVRO">LIVRO</option>
+                  <option value="ALBUM">ÁLBUM</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Ano de lançamento
+                </label>
+
+                <input
+                  type="number"
+                  name="anoLancamento"
+                  value={form.anoLancamento}
+                  onChange={handleChange}
+                  placeholder="Ex.: 2001"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  URL da capa
+                </label>
+
+                <input
+                  type="text"
+                  name="capaUrl"
+                  value={form.capaUrl}
+                  onChange={handleChange}
+                  placeholder="https://..."
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
+                />
+              </div>
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Tipo
+                Sinopse
               </label>
 
-              <select
-                name="tipo"
-                value={form.tipo}
+              <textarea
+                name="sinopse"
+                rows={3}
+                value={form.sinopse}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:bg-white focus:outline-none"
-              >
-                <option value="FILME">FILME</option>
-                <option value="SERIE">SÉRIE</option>
-                <option value="LIVRO">LIVRO</option>
-                <option value="ALBUM">ÁLBUM</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Ano de lançamento
-              </label>
-
-              <input
-                type="number"
-                name="anoLancamento"
-                value={form.anoLancamento}
-                onChange={handleChange}
-                placeholder="Ex.: 2001"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
+                placeholder="Resumo ou descrição da obra..."
+                className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
               />
             </div>
 
-            <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                URL da capa
-              </label>
-
-              <input
-                type="text"
-                name="capaUrl"
-                value={form.capaUrl}
-                onChange={handleChange}
-                placeholder="https://..."
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Sinopse
-            </label>
-
-            <textarea
-              name="sinopse"
-              rows={3}
-              value={form.sinopse}
-              onChange={handleChange}
-              placeholder="Resumo ou descrição da obra..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="submit"
-              disabled={salvarObraMutation.isPending}
-              className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:opacity-60"
-            >
-              {salvarObraMutation.isPending
-                ? 'Salvando...'
-                : editandoId
-                ? 'Salvar alterações'
-                : 'Cadastrar obra'}
-            </button>
-
-            {editandoId && (
+            <div className="flex flex-wrap items-center gap-3">
               <button
-                type="button"
-                onClick={handleCancelarEdicao}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                type="submit"
+                disabled={salvarObraMutation.isPending}
+                className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:opacity-60"
               >
-                Cancelar
+                {salvarObraMutation.isPending
+                  ? 'Salvando...'
+                  : editandoId
+                    ? 'Salvar alterações'
+                    : 'Cadastrar obra'}
               </button>
-            )}
-          </div>
-        </form>
-      </section>
+
+              {editandoId && (
+                <button
+                  type="button"
+                  onClick={handleCancelarEdicao}
+                  className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Cancelar
+                </button>
+              )}
+            </div>
+          </form>
+
+        </section>
+      )}
 
       {/* Lista de obras */}
       <section>
@@ -383,22 +389,28 @@ export default function ObrasPage() {
                       Ver detalhes e comentar
                     </Link>
 
-                    <button
-                      type="button"
-                      onClick={() => handleEditar(obra)}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
-                    >
-                      Editar
-                    </button>
+                    {autenticado && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleEditar(obra)}
+                          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                        >
+                          Editar
+                        </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleExcluir(obra.id)}
-                      disabled={excluirObraMutation.isPending}
-                      className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
-                    >
-                      Excluir
-                    </button>
+                        <button
+                          type="button"
+                          onClick={() => handleExcluir(obra.id)}
+                          disabled={excluirObraMutation.isPending}
+                          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
+                        >
+                          Excluir
+                        </button>
+                      </>
+                    )}
+
+
                   </div>
                 </div>
               </article>
