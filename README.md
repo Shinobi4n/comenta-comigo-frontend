@@ -16,6 +16,14 @@ Interface em Next.js da plataforma Comenta Comigo, uma plataforma para opinar so
 - **Zustand** 5
 - **Axios**
 
+## Alunos e Paginas do Navbar
+Ruan Araujo dos Santos
+Paginas: Inicio, criar minha conta. 
+Willyanne Darline Fernandes de Lima
+Paginas: catalogo de obras, entrar/sair.
+
+## Link Vercell
+
 ## Repositórios
 
 - Backend: https://github.com/Shinobi4n/comenta-comigo-backend
