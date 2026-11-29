@@ -3,15 +3,42 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { solicitarRecuperacao } from '@/services/authService';
 
 export default function RecuperarSenhaPage() {
   const [email, setEmail] = useState('');
+  const [carregando, setCarregando] = useState(false);
+  const [mensagem, setMensagem] = useState('');
+  const [erro, setErro] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
-    alert('Solicitação recebida! A recuperação será conectada ao back-end.');
+    setCarregando(true);
+    setMensagem('');
+    setErro(false);
+
+    try {
+      const resposta = await solicitarRecuperacao(email);
+
+      setMensagem(
+        resposta?.mensagem ||
+        resposta?.message ||
+        'Solicitação enviada. Verifique seu e-mail.'
+      );
+      setEmail('');
+    } catch (error) {
+      setErro(true);
+      setMensagem(
+        error.response?.data?.mensagem ||
+        error.response?.data?.message ||
+        'Não foi possível solicitar a recuperação. Tente novamente.'
+      );
+    } finally {
+      setCarregando(false);
+    }
   }
+
 
   return (
     <main className="flex min-h-[80vh] items-center justify-center px-4 py-12">
@@ -36,17 +63,30 @@ export default function RecuperarSenhaPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seuemail@exemplo.com"
               required
+              disabled={carregando}
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-purple-600 py-3 font-semibold text-white transition hover:bg-purple-700"
+            disabled={carregando}
+            className="w-full rounded-lg bg-purple-600 py-3 font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Solicitar recuperação
+            {carregando ? 'Enviando...' : 'Solicitar recuperação'}
           </button>
         </form>
+
+
+
+        {mensagem && (
+          <p
+            className={`mt-4 text-center text-sm ${erro ? 'text-red-600' : 'text-green-600'
+              }`}
+          >
+            {mensagem}
+          </p>
+        )}
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Lembrou sua senha?{' '}

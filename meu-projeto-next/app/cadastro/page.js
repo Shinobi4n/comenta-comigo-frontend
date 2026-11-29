@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { cadastrarUsuario } from '@/services/authService';
 import { useUserStore } from '@/store/userStore';
+import { useRouter } from 'next/navigation';
+import { fazerLogin, cadastrarUsuario } from '@/services/authService';
 
 export default function CadastroPage() {
   const [nome, setNome] = useState('');
@@ -12,6 +13,7 @@ export default function CadastroPage() {
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState('');
+  const router = useRouter();
 
   const login = useUserStore((state) => state.login);
 
@@ -27,17 +29,33 @@ export default function CadastroPage() {
     setCarregando(true);
 
     try {
-      const usuario = await cadastrarUsuario({
+      await cadastrarUsuario({
         nome,
         email,
         senha,
       });
 
-      login(usuario);
+      try {
+        const resposta = await fazerLogin({
+          email,
+          senha,
+        });
 
-      alert('Conta criada com sucesso!');
+        if (!resposta?.token) {
+          throw new Error('Token não retornado.');
+        }
 
-      window.location.href = '/obras';
+        login(resposta);
+        router.replace('/obras');
+
+      } catch (errorLogin) {
+        alert(
+          'Conta criada com sucesso! Faça login para acessar sua conta.'
+        );
+
+        router.replace('/login');
+      }
+
     } catch (error) {
       if (error.response?.status === 409) {
         setErro('Este e-mail já está cadastrado.');

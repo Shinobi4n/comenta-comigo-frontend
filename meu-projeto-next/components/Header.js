@@ -49,6 +49,11 @@ export default function Header() {
             <>
               <span className="hidden text-slate-700 sm:inline">
                 Olá, {usuario.nome}
+
+                <Link href="/minha-conta"
+                  className="transition hover:text-purple-700">
+                  Minha Conta
+                </Link>
               </span>
 
               <button
