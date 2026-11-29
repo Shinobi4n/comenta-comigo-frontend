@@ -32,7 +32,7 @@ export default function Header() {
   }
 
   return (
-    <header className="cabecalho-transparente grid grid-cols-1 gap-6 md:grid-cols-3">
+    <header className="cabecalho-transparente">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           href="/"
