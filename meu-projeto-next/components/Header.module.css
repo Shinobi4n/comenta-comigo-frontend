@@ -11,15 +11,27 @@
 
 .nome-navbar {
     font-family: 'Luckiest Guy', cursive;
-    font-size: 30px;
-    color: #ffffff;
+    font-size: 40px;
 
-    text-shadow: 2px 3px 4px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(180deg,
+            #8fd2d4,
+            #0d7fc2,
+            #bc4fc0);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    border: none;
+
+    text-shadow: 2px 3px 4px rgba(209, 104, 235, 0.25);
 }
 
 .linknome {
     font-family: 'Geist Pixel', sans-serif;
-    font-size: 12.5px;
+    font-size: 1px;
     color: hsl(197, 69%, 43%);
     font-weight: 600;
     text-decoration: none;
