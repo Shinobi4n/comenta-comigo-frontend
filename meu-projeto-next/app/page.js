@@ -66,151 +66,161 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div className="pagina-inicial">
+      <main className="home-container mx-auto max-w-5xl px-4 py-12 sm:px-6">
 
-      {/* Banner principal */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12">
+        {/* Banner principal */}
+        <section className="home-banner">
 
-        <span className="inline-block rounded-full bg-purple-100 px-3.5 py-1 text-xs font-semibold text-purple-700">
-          Comunidade de Leitura &amp; Cultura
-        </span>
-
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-          Descubra obras e{' '}
-          <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-            comente com a comunidade
+          <span className="home-banner-etiqueta">
+            Comunidade de Leitura &amp; Cultura
           </span>
-        </h1>
 
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-          Um espaço leve e agradável para explorar livros,
-          filmes e séries, ler sinopses com conforto e
-          registrar suas resenhas e notas.
-        </p>
+          <h1 className="obras">
+            Descubra obras e{' '}
+            <span className="comunidade">
+              comente com a comunidade
+            </span>
+          </h1>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-
-          <Link
-            href="/obras"
-            className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
-          >
-            Explorar catálogo de obras
-          </Link>
-
-          {obraDestaque && (
-            <Link
-              href={`/obras/${obraDestaque.id}`}
-              className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-purple-400 hover:bg-purple-50/50 hover:text-purple-700"
-            >
-              Ver obra em destaque
-            </Link>
-          )}
-
-        </div>
-
-      </section>
-
-      {/* Cards informativos */}
-      <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-
-          <h2 className="text-base font-bold text-slate-900">
-            Catálogo Organizado
-          </h2>
-
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Consulte, cadastre e gerencie obras com
-            visualização limpa de capa, ano de lançamento
-            e categoria.
+          <p className="home-banner-descricao mt-4 max-w-2xl text-base leading-relaxed">
+            Um espaço leve e agradável para explorar livros,
+            filmes e séries, ler sinopses com conforto e
+            registrar suas resenhas e notas.
           </p>
 
-          <Link
-            href="/obras"
-            className="mt-4 inline-block text-xs font-semibold text-purple-600 hover:underline"
-          >
-            Acessar catálogo →
-          </Link>
+          <div className="home-banner-acoes mt-8 flex flex-wrap items-center gap-4">
 
-        </article>
-
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-
-          <h2 className="text-base font-bold text-slate-900">
-            Leitura Confortável
-          </h2>
-
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Página de detalhes pensada para leitura agradável
-            de sinopses e resenhas sem cansaço visual.
-          </p>
-
-          {obraDestaque && (
             <Link
-              href={`/obras/${obraDestaque.id}`}
-              className="mt-4 inline-block text-xs font-semibold text-purple-600 hover:underline"
+              href="/obras"
+              className="home-botao-catalogo rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
             >
-              Ver exemplo de obra →
+              Explorar catálogo de obras
             </Link>
-          )}
 
-          {carregando && (
-            <p className="mt-4 text-xs text-slate-400">
-              Carregando obra...
+            {obraDestaque && (
+              <Link
+                href={`/obras/${obraDestaque.id}`}
+                className="botaodestaque rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition"
+              >
+                Ver obra em destaque
+              </Link>
+            )}
+
+          </div>
+        </section>
+
+        {/* Cards informativos */}
+        <section className="home-cards-container mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+
+          {/* Card catálogo */}
+          <article className="home-card-catalogo">
+
+            <h2 className="home-card-catalogo-titulo text-base font-bold">
+              Catálogo Organizado
+            </h2>
+
+            <p className="home-card-catalogo-descricao mt-2 text-sm leading-relaxed">
+              Consulte, cadastre e gerencie obras com
+              visualização limpa de capa, ano de lançamento
+              e categoria.
             </p>
-          )}
 
-        </article>
+            <Link
+              href="/obras"
+              className="home-card-catalogo-link mt-4 inline-block text-xs font-semibold"
+            >
+              Acessar catálogo →
+            </Link>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          </article>
 
-          <h2 className="text-base font-bold text-slate-900">
-            Resenhas e Notas
-          </h2>
+          {/* Card leitura */}
+          <article className="home-card-leitura">
 
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Avalie de 1 a 5 estrelas e troque impressões
-            com outros leitores e espectadores.
-          </p>
+            <h2 className="home-card-leitura-titulo text-base font-bold">
+              Leitura Confortável
+            </h2>
 
-        </article>
+            <p className="home-card-leitura-descricao mt-2 text-sm leading-relaxed">
+              Página de detalhes pensada para leitura agradável
+              de sinopses e resenhas sem cansaço visual.
+            </p>
 
-      </section>
+            {obraDestaque && (
+              <Link
+                href={`/obras/${obraDestaque.id}`}
+                className="home-card-leitura-link mt-4 inline-block text-xs font-semibold"
+              >
+                Ver exemplo de obra →
+              </Link>
+            )}
 
-      {/* Obra selecionada */}
-      {obraDestaque && (
-        <section className="mt-10 rounded-2xl border border-purple-100 bg-purple-50/50 p-6">
+            {carregando && (
+              <p className="home-card-leitura-carregando mt-4 text-xs">
+                Carregando obra...
+              </p>
+            )}
 
-          <span className="text-xs font-bold uppercase tracking-wider text-purple-600">
-            Destaque aleatório
-          </span>
+          </article>
 
-          <h2 className="mt-2 text-xl font-bold text-slate-900">
-            {obraDestaque.titulo}
-          </h2>
+          {/* Card resenhas */}
+          <article className="home-card-resenhas">
 
-          <p className="mt-2 text-sm text-slate-600">
-            Uma obra selecionada do nosso catálogo para você
-            descobrir e compartilhar sua opinião.
-          </p>
+            <h2 className="home-card-resenhas-titulo text-base font-bold">
+              Resenhas e Notas
+            </h2>
 
-          <Link
-            href={`/obras/${obraDestaque.id}`}
-            className="mt-4 inline-block text-sm font-semibold text-purple-700 hover:underline"
-          >
-            Conhecer esta obra →
-          </Link>
+            <p className="home-card-resenhas-descricao mt-2 text-sm leading-relaxed">
+              Avalie de 1 a 5 estrelas e troque impressões
+              com outros leitores e espectadores.
+            </p>
+
+          </article>
 
         </section>
-      )}
 
-      {!carregando && !obraDestaque && (
-        <p className="mt-10 text-center text-sm text-slate-500">
-          Nenhuma obra cadastrada no momento.
-          Explore novamente em breve!
-        </p>
-      )}
+        {/* Obra selecionada */}
+        {obraDestaque && (
+          <section className="home-obra-destaque mt-10">
 
-    </main>
+            <span className="home-obra-etiqueta">
+              Destaque aleatório
+            </span>
+
+            <h2 className="home-obra-titulo mt-2 text-xl font-bold">
+              {obraDestaque.titulo}
+            </h2>
+
+            <p className="home-obra-descricao mt-2 text-sm">
+              Uma obra selecionada do nosso catálogo para você
+              descobrir e compartilhar sua opinião.
+            </p>
+
+            <Link
+              href={`/obras/${obraDestaque.id}`}
+              className="home-obra-link mt-4 inline-block text-sm font-semibold"
+            >
+              Conhecer esta obra →
+            </Link>
+
+          </section>
+        )}
+
+
+        {
+          !carregando && !obraDestaque && (
+            <p className="mt-10 text-center text-sm text-slate-500">
+              Nenhuma obra cadastrada no momento.
+              Explore novamente em breve!
+            </p>
+          )
+        }
+
+      </main>
+    </div>
   );
+
 }
+
+

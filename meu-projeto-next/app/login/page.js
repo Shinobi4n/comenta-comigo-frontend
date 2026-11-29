@@ -33,6 +33,9 @@ export default function LoginPage() {
 
       login(resposta);
 
+      setEmail('');
+      setSenha('');
+
       router.replace('/obras');
     } catch (error) {
       if (error.response?.status === 401) {
@@ -67,7 +70,11 @@ export default function LoginPage() {
           Entre na sua conta para participar do Comenta Comigo.
         </p>
 
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form
+          onSubmit={handleLogin}
+          className="space-y-5"
+          autoComplete="off"
+        >
           <div>
             <label className="mb-2 block text-sm font-medium">
               E-mail
@@ -78,6 +85,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seuemail@exemplo.com"
+              autoComplete='off'
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
             />
@@ -93,6 +101,7 @@ export default function LoginPage() {
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
               placeholder="Digite sua senha"
+              autoComplete="new-password"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
             />

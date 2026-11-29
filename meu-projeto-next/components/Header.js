@@ -6,6 +6,11 @@ import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/store/userStore';
 import { fazerLogout } from '@/services/authService';
 
+
+import styles from './Header.module.css';
+console.log('Estilos do Header:', styles);
+
+
 export default function Header() {
   const router = useRouter();
 
@@ -27,56 +32,50 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="cabecalho-transparente">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           href="/"
-          className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-xl font-extrabold tracking-tight text-transparent"
+          className="nome-navbar"
         >
           Comenta Comigo
         </Link>
 
-        <nav className="flex items-center gap-4 text-sm font-medium text-slate-600 sm:gap-6">
-          <Link href="/" className="transition hover:text-purple-700">
+        <nav className="flex items-center gap-4 sm:gap-6">
+          <Link href="/" className="link-navbar">
             Início
           </Link>
 
-          <Link href="/obras" className="transition hover:text-purple-700">
+          <Link href="/obras" className="link-navbar">
             Catálogo de Obras
           </Link>
 
           {usuario ? (
             <>
-              <span className="hidden text-slate-700 sm:inline">
-                Olá, {usuario.nome}
 
-                <Link href="/minha-conta"
-                  className="transition hover:text-purple-700">
-                  Minha Conta
-                </Link>
-              </span>
+              <Link href="/minha-conta" className="link-navbar">
+                Minha Conta
+              </Link>
 
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-lg border border-purple-200 px-4 py-2 font-semibold text-purple-700 transition hover:bg-purple-50"
+                className="link-navbar"
               >
                 Sair
               </button>
+
+              <span className="linknome">
+                Olá, {usuario.nome}!
+              </span>
             </>
           ) : (
             <>
-              <Link
-                href="/login"
-                className="transition hover:text-purple-700"
-              >
+              <Link href="/login" className="link-navbar">
                 Entrar
               </Link>
 
-              <Link
-                href="/cadastro"
-                className="rounded-lg bg-purple-600 px-4 py-2 font-semibold text-white transition hover:bg-purple-700"
-              >
+              <Link href="/cadastro" className="link-navbar">
                 Criar conta
               </Link>
             </>
